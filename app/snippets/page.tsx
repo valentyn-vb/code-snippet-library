@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllSnippets } from "@/lib/services/snippetsService";
 
 export default function SnippetsOverview() {
@@ -8,7 +9,9 @@ export default function SnippetsOverview() {
       <ul>
         {snippets.map((snippet) => (
           <li key={snippet.id}>
-            <h3>{snippet.title}</h3>
+            <h3>
+              <Link href={`/snippets/${snippet.id}`}>{snippet.title}</Link>
+            </h3>
             <p>{snippet.description}</p>
             <pre>
               <code>{snippet.code}</code>
