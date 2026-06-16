@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,6 +26,73 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <style>{`
+          :root {
+            --background: #ffffff;
+            --foreground: #171717;
+          }
+
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0a0a0a;
+              --foreground: #ededed;
+            }
+          }
+
+          html {
+            height: 100%;
+          }
+
+          html,
+          body {
+            max-width: 100vw;
+            overflow-x: hidden;
+          }
+
+          body {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            color: var(--foreground);
+            background: var(--background);
+            font-family: var(--font-inter), sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+          }
+
+          h1,
+          h2,
+          h3,
+          h4,
+          h5,
+          h6 {
+            font-family: var(--font-inter), sans-serif;
+          }
+
+          pre,
+          code {
+            font-family: var(--font-jetbrains-mono), monospace;
+          }
+
+          * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+          }
+
+          a {
+            color: inherit;
+            text-decoration: none;
+          }
+
+          @media (prefers-color-scheme: dark) {
+            html {
+              color-scheme: dark;
+            }
+          }
+        `}</style>
+      </head>
       <body>{children}</body>
     </html>
   );
