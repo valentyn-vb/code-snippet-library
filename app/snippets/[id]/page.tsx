@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSnippetById } from "@/lib/services/snippetsService";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default async function SnippetDetail({
   params,
@@ -8,25 +16,29 @@ export default async function SnippetDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const snippet = getSnippetById(id);
+  const snippet = await getSnippetById(id);
 
   if (!snippet) {
     notFound();
   }
 
   return (
-    <>
-      <p>
-        <Link href="/snippets">← Back to snippets</Link>
-      </p>
-      <h1>{snippet.title}</h1>
-      <p>
-        <strong>Language:</strong> {snippet.language}
-      </p>
-      <p>{snippet.description}</p>
-      <pre>
-        <code>{snippet.code}</code>
-      </pre>
-    </>
+    <main className="mx-auto max-w-2xl px-6 py-10">
+      <Button variant="link" className="mb-4 px-0" render={<Link href="/snippets" />}>
+        ← Back to snippets
+      </Button>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl">{snippet.title}</CardTitle>
+          <Badge variant="secondary">{snippet.language}</Badge>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <p className="text-muted-foreground">{snippet.description}</p>
+          <pre className="overflow-x-auto rounded-md bg-muted p-4 font-mono text-sm">
+            <code>{snippet.code}</code>
+          </pre>
+        </CardContent>
+      </Card>
+    </main>
   );
 }
