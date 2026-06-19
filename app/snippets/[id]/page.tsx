@@ -1,14 +1,9 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getSnippetById } from "@/lib/services/snippetsService";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSnippetById } from "@/lib/services/snippetsService";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export default async function SnippetDetail({
   params,
@@ -24,7 +19,12 @@ export default async function SnippetDetail({
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-10">
-      <Button variant="link" className="mb-4 px-0" render={<Link href="/snippets" />}>
+      <Button
+        variant="link"
+        className="mb-4 px-0"
+        nativeButton={false}
+        render={<Link href="/snippets" />}
+      >
         ← Back to snippets
       </Button>
       <Card>

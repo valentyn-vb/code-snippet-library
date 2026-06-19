@@ -1,17 +1,12 @@
 "use server";
 
+import { createSnippet } from "@/lib/services/snippetsService";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createSnippet } from "@/lib/services/snippetsService";
+import { FormValues } from "./snippets/new/page";
 
-export async function createSnippetAction(formData: FormData) {
-  const title = formData.get("title") as string;
-  const language = formData.get("language") as string;
-  const description = formData.get("description") as string;
-  const code = formData.get("code") as string;
-
-  await createSnippet({ title, language, description, code });
-
+export async function createSnippetAction(formData: FormValues) {
+  await createSnippet(formData);
   revalidatePath("/snippets");
   redirect("/snippets");
 }
